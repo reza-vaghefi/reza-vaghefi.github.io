@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join a Hokm game</title>
+<meta name="description" content="Join a live Hokm game with the code a friend shared with you.">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap');
+
+  :root {
+    --bg: #f5f7fa;
+    --surface: #ffffff;
+    --ink: #1c2530;
+    --ink-soft: #5b6675;
+    --accent: #21547f;
+    --accent-soft: #e4ecf3;
+    --line: #dce3ea;
+    --hero-1: #21547f;
+    --hero-2: #153a5c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #10161d;
+      --surface: #18222f;
+      --ink: #e7ecf2;
+      --ink-soft: #93a1b0;
+      --accent: #74acdb;
+      --accent-soft: #1e2e3d;
+      --line: #2a3746;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #10161d;
+    --surface: #18222f;
+    --ink: #e7ecf2;
+    --ink-soft: #93a1b0;
+    --accent: #74acdb;
+    --accent-soft: #1e2e3d;
+    --line: #2a3746;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .hero {
+    background: radial-gradient(circle at 50% 30%, var(--hero-1), var(--hero-2));
+    color: #fff;
+    padding: 56px 24px 64px;
+    text-align: center;
+    min-height: 100vh;
+  }
+  .hero img.mark {
+    width: 84px;
+    height: auto;
+    filter: drop-shadow(0 10px 16px rgba(0,0,0,0.35));
+    margin-bottom: 10px;
+  }
+  .hero h1 {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(30px, 7vw, 40px);
+    margin: 4px 0 6px;
+    letter-spacing: -0.01em;
+  }
+  .hero p.tagline {
+    font-size: 17px;
+    color: rgba(255,255,255,0.88);
+    max-width: 420px;
+    margin: 0 auto 28px;
+  }
+
+  .code-card {
+    display: inline-block;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 16px;
+    padding: 20px 32px;
+    margin-bottom: 32px;
+  }
+  .code-card .label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.65);
+    display: block;
+    margin-bottom: 8px;
+  }
+  .code-card .code {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 36px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #000;
+    color: #fff;
+    text-decoration: none;
+    padding: 12px 22px;
+    border-radius: 12px;
+    font-family: 'IBM Plex Sans', sans-serif;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+  }
+  .badge:hover { transform: translateY(-1px); box-shadow: 0 8px 22px rgba(0,0,0,0.32); }
+  .badge svg { width: 26px; height: 26px; fill: #fff; flex-shrink: 0; }
+  .badge .badge-text { text-align: left; line-height: 1.15; }
+  .badge .badge-text .small { font-size: 11px; opacity: 0.85; display: block; }
+  .badge .badge-text .big { font-size: 19px; font-weight: 600; font-family: 'Fraunces', serif; }
+
+  p.hint {
+    margin-top: 28px;
+    font-size: 14px;
+    color: rgba(255,255,255,0.65);
+    max-width: 360px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+  }
+  footer nav {
+    display: flex;
+    gap: 18px;
+    justify-content: center;
+    flex-wrap: wrap;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.03em;
+  }
+  footer nav a { color: rgba(255,255,255,0.55); text-decoration: none; }
+  footer nav a:hover { color: #fff; }
+</style>
+</head>
+<body>
+
+  <section class="hero">
+    <img class="mark" src="../spade-crown.png" alt="Hokm crowned spade mark">
+    <h1>Join a Hokm game</h1>
+    <p class="tagline">A friend invited you to a live game of Hokm, the classic Persian trick-taking card game.</p>
+
+    <div class="code-card">
+      <span class="label">Room code</span>
+      <span class="code" id="room-code">——————</span>
+    </div>
+
+    <div>
+      <a class="badge" href="https://apps.apple.com/us/app/hokm/id6817622515" aria-label="Download Hokm on the App Store">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.468 2.194-1.172 2.98-.84.9-2.19 1.6-3.34 1.51-.145-1.1.42-2.27 1.14-3.02.84-.87 2.28-1.56 3.37-1.47Zm3.19 16.6c-.52 1.17-1.15 2.3-1.96 3.35-.9 1.16-1.65 1.96-2.95 1.98-1.24.02-1.64-.79-3.06-.79-1.42 0-1.86.77-3.05.81-1.25.04-2.2-1.25-3.1-2.4-1.73-2.3-3.06-6.5-1.28-9.33.88-1.4 2.46-2.29 4.17-2.32 1.22-.02 2.37.82 3.12.82.74 0 2.14-1.02 3.6-.87.61.03 2.33.25 3.44 1.86-.09.06-2.05 1.2-2.03 3.58.02 2.85 2.5 3.8 2.53 3.81-.02.06-.4 1.37-1.43 2.5Z"/></svg>
+        <span class="badge-text"><span class="small">Download on the</span><span class="big">App Store</span></span>
+      </a>
+    </div>
+
+    <p class="hint">Already have Hokm installed? This link should have opened the app directly and taken you straight to the room. If it opened this page instead, get the app above, then enter the code shown here under Multiplayer → Join Room.</p>
+  </section>
+
+  <footer>
+    <nav>
+      <a href="https://apps.apple.com/us/app/hokm/id6817622515">App Store</a>
+      <a href="../../hokm-support.html">Support</a>
+      <a href="../../hokm-privacy.html">Privacy Policy</a>
+    </nav>
+  </footer>
+
+  <script>
+    var params = new URLSearchParams(window.location.search);
+    var code = params.get('code');
+    if (code) {
+      document.getElementById('room-code').textContent = code.toUpperCase();
+    }
+  </script>
+
+</body>
+</html>

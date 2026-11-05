@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["AKF2WP8KGL.com.reza.hokm"],
+        "components": [
+          { "/": "/hokm/join", "comment": "Room join links" }
+        ]
+      }
+    ]
+  }
+}
