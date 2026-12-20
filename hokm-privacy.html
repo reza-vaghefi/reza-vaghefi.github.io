@@ -197,9 +197,9 @@
       Hokm!
     </span>
     <h1>Privacy Policy</h1>
-    <div class="meta">Effective October 24, 2026 — v2.0</div>
+    <div class="meta">Effective December 19, 2026 — v2.0</div>
 
-    <p class="lede"><strong>Short version:</strong> Hokm has no user accounts, no sign-up, and no password. Single-player play saves only a small set of game statistics on your own device. Multiplayer rooms are relayed through Google Firebase so the players in your room can see the same live game. The app also shows ads, served by Google AdMob.</p>
+    <p class="lede"><strong>Short version:</strong> Hokm has no user accounts, no sign-up, and no password. Single-player play saves only a small set of game statistics on your own device. Multiplayer rooms are relayed through Google Firebase so the players in your room can see the same live game, and Firebase also keeps an anonymous count of the bot skill levels games are played with. The app also shows ads, served by Google AdMob.</p>
 
     <nav class="toc" aria-label="Sections">
       <a href="#collect">What we collect</a>
@@ -218,13 +218,14 @@
       <div class="num">01</div>
       <h2>What we collect</h2>
       <p>Hokm itself has no sign-up, no login, and no user accounts — there's nothing to identify you by in the first place. We don't operate any servers of our own.</p>
-      <p>The app includes two third-party SDKs: Google Firebase, used only for multiplayer rooms, and Google AdMob, used to show ads. See "Multiplayer" and "Advertising" below for what each involves.</p>
+      <p>The app includes two third-party SDKs: Google Firebase, used for multiplayer rooms and the bot skill count below, and Google AdMob, used to show ads. See "Multiplayer" and "Advertising" below for what each involves.</p>
+      <p><strong>Bot skill count</strong> — when you start a single-player game, Hokm adds 1 to a daily total for the bot skill levels set in Settings (for example, Advanced teammate and Beginner opponents), stored in Firebase. The total doesn't record who you are, your name, or anything about the game itself. We use it only to see which skill levels players choose.</p>
     </section>
 
     <section id="multiplayer">
       <div class="num">02</div>
       <h2>Multiplayer</h2>
-      <p>Multiplayer is entirely optional — single-player play never touches the network. If you create or join a multiplayer room:</p>
+      <p>Multiplayer is entirely optional — apart from the bot skill count above, single-player play never touches the network. If you create or join a multiplayer room:</p>
       <ul>
         <li><strong>Anonymous sign-in</strong> — Hokm signs you in anonymously through Firebase Authentication. No email, password, or personal information is involved, just a random identifier tied to your device's copy of the app.</li>
         <li><strong>Live game data</strong> — the display name and avatar you choose, the room code, and the live game state (whose turn it is, which cards are played, the score) are stored in Firebase's Firestore database and synced to the other players in your room in real time.</li>
@@ -256,7 +257,7 @@
     <section id="share">
       <div class="num">05</div>
       <h2>Sharing &amp; third parties</h2>
-      <p>Your local game statistics and preferences are never transmitted, sold, or shared with anyone. Hokm integrates with two third parties: Google Firebase, solely to power multiplayer rooms, and Google AdMob, solely to show ads, both described above.</p>
+      <p>Your local game statistics and preferences are never transmitted, sold, or shared with anyone. Hokm integrates with two third parties: Google Firebase, to power multiplayer rooms and keep the bot skill count, and Google AdMob, solely to show ads, both described above.</p>
     </section>
 
     <section id="children">
